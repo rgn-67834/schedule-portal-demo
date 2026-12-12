@@ -12,9 +12,34 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = "https://schedule-portal-demo.up.railway.app";
+const siteDescription = "Shared calendars for the groups you belong to.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Schedule Portal",
-  description: "Shared calendars for the groups you belong to.",
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "Schedule Portal",
+    title: "Schedule Portal",
+    description: siteDescription,
+    images: [
+      {
+        url: `${siteUrl}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Schedule Portal: shared calendars for the groups you belong to",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Schedule Portal",
+    description: siteDescription,
+    images: [`${siteUrl}/og-image.png`],
+  },
 };
 
 export const viewport = {
